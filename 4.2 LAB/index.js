@@ -8,9 +8,13 @@ function removeLastItem() {
   shoppingList.pop();
 }
 
+
 function displayList() {
 
   console.log(shoppingList);
 }
 
+function filterItems(searchItems){
+    return shoppingList.filter
+}
 
