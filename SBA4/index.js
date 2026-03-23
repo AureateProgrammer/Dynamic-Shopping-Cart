@@ -15,7 +15,20 @@ function addTask(task) {
     console.log(tasks);
 }
 
+taskForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
+    const task = {
+        taskName: document.getElementById("task-name").value.trim(),
+        category: document.getElementById("task-category").value.trim(),
+        deadline: document.getElementById("task-deadline").value,
+        status: document.getElementById("task-status").value,
+    };
+
+    addTask(task);
+    taskForm.reset();
+    document.getElementById("task-status").value = "In Progress";
+});
 
 
 
