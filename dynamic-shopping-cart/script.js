@@ -19,3 +19,9 @@ function removeItem(event) {
   updateTotalPrice(-price);
   item.remove();
 }
+
+function addItem(){
+  const productName = productNameInput.value.trim();
+const productPrice = parseFloat(productPriceInput.value);
+
+};
