@@ -25,3 +25,10 @@ function addItem(){
 const productPrice = parseFloat(productPriceInput.value);
 
 };
+const item = document.createElement('li');
+item.dataset.price = productPrice.toString();
+item.textContent = `${productName} - $${productPrice.toFixed(2)} `;
+
+if (!productName || Number.isNaN(productPrice) || productPrice < 0) {
+  return;
+}
