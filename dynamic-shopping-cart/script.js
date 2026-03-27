@@ -32,3 +32,17 @@ item.textContent = `${productName} - $${productPrice.toFixed(2)} `;
 if (!productName || Number.isNaN(productPrice) || productPrice < 0) {
   return;
 }
+
+const removeButton = document.createElement('button');
+removeButton.textContent = 'Remove';
+removeButton.addEventListener('click', removeItem);
+
+item.appendChild(removeButton);
+cart.appendChild(item);
+
+updateTotalPrice(productPrice);
+productNameInput.value = '';
+productPriceInput.value = '';
+productNameInput.focus();
+
+addProductButton.addEventListener('click', addItem);
