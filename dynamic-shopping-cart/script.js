@@ -20,29 +20,29 @@ function removeItem(event) {
   item.remove();
 }
 
-function addItem(){
+function addItem() {
   const productName = productNameInput.value.trim();
-const productPrice = parseFloat(productPriceInput.value);
+  const productPrice = parseFloat(productPriceInput.value);
 
-};
-const item = document.createElement('li');
-item.dataset.price = productPrice.toString();
-item.textContent = `${productName} - $${productPrice.toFixed(2)} `;
+  if (!productName || Number.isNaN(productPrice) || productPrice < 0) {
+    return;
+  }
 
-if (!productName || Number.isNaN(productPrice) || productPrice < 0) {
-  return;
+  const item = document.createElement('li');
+  item.dataset.price = productPrice.toString();
+  item.textContent = `${productName} - $${productPrice.toFixed(2)} `;
+
+  const removeButton = document.createElement('button');
+  removeButton.textContent = 'Remove';
+  removeButton.addEventListener('click', removeItem);
+
+  item.appendChild(removeButton);
+  cart.appendChild(item);
+
+  updateTotalPrice(productPrice);
+  productNameInput.value = '';
+  productPriceInput.value = '';
+  productNameInput.focus();
 }
-
-const removeButton = document.createElement('button');
-removeButton.textContent = 'Remove';
-removeButton.addEventListener('click', removeItem);
-
-item.appendChild(removeButton);
-cart.appendChild(item);
-
-updateTotalPrice(productPrice);
-productNameInput.value = '';
-productPriceInput.value = '';
-productNameInput.focus();
 
 addProductButton.addEventListener('click', addItem);
