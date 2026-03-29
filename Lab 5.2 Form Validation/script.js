@@ -24,3 +24,18 @@ if (savedUsername) {
 function setErrorMessage(errorElement, message) {
   errorElement.textContent = message;
 }
+
+function getValidationMessage(input) {
+  const { validity, id, value } = input;
+
+  if (id === "confirmPassword") {
+    if (!value.trim()) {
+      return "Please confirm your password.";
+    }
+
+    if (value !== passwordInput.value) {
+      return "Passwords do not match.";
+    }
+
+    return "";
+  }}
