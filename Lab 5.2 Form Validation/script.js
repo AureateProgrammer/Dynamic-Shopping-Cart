@@ -40,4 +40,40 @@ function getValidationMessage(input) {
     return "";
   }}
 
-  
+  if (validity.valueMissing) {
+    switch (id) {
+      case "username":
+        return "Please enter a username.";
+      case "email":
+        return "Please enter an email address.";
+      case "password":
+        return "Please enter a password.";
+      default:
+        return "This field is required.";
+    }
+  }
+
+  if (id === "email" && validity.typeMismatch) {
+    return "Please enter a valid email address.";
+  }
+
+  if (id === "password") {
+    if (validity.tooShort) {
+      return "Password must be at least 8 characters long.";
+    }
+
+    if (!/[A-Z]/.test(value)) {
+      return "Password must include at least one uppercase letter.";
+    }
+
+    if (!/[a-z]/.test(value)) {
+      return "Password must include at least one lowercase letter.";
+    }
+
+    if (!/\d/.test(value)) {
+      return "Password must include at least one number.";
+    }
+  }
+
+  return "";
+}
