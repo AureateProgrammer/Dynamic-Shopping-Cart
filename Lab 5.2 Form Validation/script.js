@@ -14,3 +14,13 @@ usernameInput.required = true;
 passwordInput.required = true;
 passwordInput.minLength = 8;
 confirmPasswordInput.required = true;
+
+const savedUsername = localStorage.getItem("username");
+
+if (savedUsername) {
+  usernameInput.value = savedUsername;
+}
+
+function setErrorMessage(errorElement, message) {
+  errorElement.textContent = message;
+}
