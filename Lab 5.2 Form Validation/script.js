@@ -10,3 +10,7 @@ const passwordError = document.getElementById("passwordError");
 const confirmPasswordError = document.getElementById("confirmPasswordError");
 
 
+usernameInput.required = true;
+passwordInput.required = true;
+passwordInput.minLength = 8;
+confirmPasswordInput.required = true;
