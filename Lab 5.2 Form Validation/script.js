@@ -38,7 +38,7 @@ function getValidationMessage(input) {
     }
 
     return "";
-  }}
+  }
 
   if (validity.valueMissing) {
     switch (id) {
@@ -77,3 +77,17 @@ function getValidationMessage(input) {
 
   return "";
 }
+
+form.addEventListener("submit", (event) => {
+  const isUsernameValid = validateField(usernameInput, usernameError);
+  const isEmailValid = validateField(emailInput, emailError);
+  const isPasswordValid = validateField(passwordInput, passwordError);
+  const isConfirmPasswordValid = validateConfirmPassword();
+
+  if (!isUsernameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) {
+    event.preventDefault();
+    return;
+  }
+
+  localStorage.setItem("username", usernameInput.value);
+});
