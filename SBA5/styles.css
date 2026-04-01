@@ -1,0 +1,117 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f1ea;
+    color: #2b2b2b;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+}
+
+.post-form,
+.posts {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+#postForm {
+    display: grid;
+    gap: 12px;
+}
+
+input,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #c8c1b7;
+    border-radius: 8px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: fit-content;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2f6b3b;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #25562f;
+}
+
+.error {
+    min-height: 1.25rem;
+    margin-top: 12px;
+    color: #b42318;
+}
+
+#postsContainer {
+    display: grid;
+    gap: 16px;
+}
+
+.post-card {
+    border: 1px solid #e1dbd1;
+    border-left: 5px solid #2f6b3b;
+    border-radius: 10px;
+    padding: 16px;
+    background: #fcfbf8;
+}
+
+.post-meta {
+    margin-top: -4px;
+    color: #6b665f;
+    font-size: 0.9rem;
+}
+
+.post-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.edit-button {
+    background: #9b6b2d;
+}
+
+.edit-button:hover {
+    background: #7d5624;
+}
+
+.delete-button {
+    background: #b42318;
+}
+
+.delete-button:hover {
+    background: #8f1b13;
+}
+
+.post-card p,
+.empty-state {
+    margin-bottom: 0;
+}
