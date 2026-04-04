@@ -15,5 +15,9 @@ class Product {
     displayDetails(): string {
         return `Product SKU: ${this.sku}, Name: ${this.name}, Price: $${this.price.toFixed(2)}`;
     }
+    getPricewithTax(tax:number): number {
+        return this.price + (this.price * tax);
+    }
+
 }
 
